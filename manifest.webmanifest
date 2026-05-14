@@ -1,0 +1,9 @@
+{
+  "name": "论文 AI 写作风险本地分析",
+  "short_name": "AI 风险分析",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f7f2",
+  "theme_color": "#f7f7f2",
+  "icons": []
+}

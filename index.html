@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f7f2">
+    <title>论文 AI 写作风险本地分析</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="src/ui/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-labelledby="app-title">
+        <div class="intro">
+          <p class="eyebrow">本地分析 · 不上传论文</p>
+          <h1 id="app-title">论文 AI 写作风险分析</h1>
+          <p class="summary">当前是架构原型：用本地占位启发式评分验证流程，后续可替换为离线模型。</p>
+        </div>
+
+        <div class="input-panel">
+          <label class="file-picker">
+            <span>选择 TXT/MD 文件</span>
+            <input id="file-input" type="file" accept=".txt,.md,text/plain,text/markdown">
+          </label>
+
+          <label class="text-area-label" for="paper-text">论文正文</label>
+          <textarea id="paper-text" spellcheck="false" placeholder="粘贴论文正文，或选择本地 TXT/MD 文件。"></textarea>
+
+          <div class="actions">
+            <button id="analyze-button" type="button">开始分析</button>
+            <button id="clear-button" type="button" class="secondary">清空</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="results" aria-live="polite">
+        <div class="score-block">
+          <span class="score-label">综合风险</span>
+          <strong id="score-value">--</strong>
+          <span id="score-caption">等待输入</span>
+        </div>
+
+        <div class="details">
+          <h2>段落结果</h2>
+          <div id="result-list" class="result-list">
+            <p class="empty-state">分析后会在这里显示段落级风险和触发原因。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="src/core/text-utils.js"></script>
+    <script src="src/core/document-parser.js"></script>
+    <script src="src/core/preprocess.js"></script>
+    <script src="src/core/feature-extractor.js"></script>
+    <script src="src/core/detector.js"></script>
+    <script src="src/core/report.js"></script>
+    <script src="src/core/pipeline.js"></script>
+    <script src="src/ui/app.js"></script>
+  </body>
+</html>
